@@ -1,0 +1,8 @@
+bf701d43965563f60b2ed53cd3af900e07c52ab3ee293069b740906c406afdc5  work/msquic
+e8fae309371e8d4f5c7dddeadb20e360d3d55d7e7929befe1061f38c9f572f99  work/lsquic
+4bcdb23ab23ae5b0a69c2e0a0c0ca45620561953400dd5d95fc6abc95b6208db  work/openssl
+f5a9fee27cba4b345ed34a6c1eedf6712280fec14a2981119657a06eb0cd30eb  ../tools/quiche-0.30.2/quiche/src/lib.rs
+ac2fb31473c862271204f9dfb931e0e0296edfac5f5e7a3ef789503c4e3760df  ../tools/gopath/pkg/mod/github.com/quic-go/quic-go@v0.67.0/connection.go
+9690c193b00d494d6d4189288257a508ad22923eb340ecc2730c5c07b1a77e27  ../tools/picoquic-2026.12.27.88da9a4/picoquic/frames.c
+d32f17ed6e410a20d0dc9467bccbbb9e8d71088b6b5d786d6626e2c78ee3a1a6  work/ngtcp2-1.27.0/lib/ngtcp2_conn.c
+36eb960ede865e0dc1300c581258b6f0f6244be0b1b4af0c07be8b0cdf4ffdd2  work/vendor/aioquic/quic/connection.py

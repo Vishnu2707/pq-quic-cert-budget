@@ -1,0 +1,96 @@
+{
+  "request": "https://api.crossref.org/works/10.1145%2F3839338.3857246",
+  "sha256": "9ed2a765816b0e40f5448bfa10bdb6acbcba12ff7b8a758c086a95d4e96321ae",
+  "metadata": {
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0008-6011-9245",
+        "authenticated-orcid": false,
+        "given": "Vishnu",
+        "family": "Ajith",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Quentangle, London, United Kingdom"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0004-5719-6080",
+        "authenticated-orcid": false,
+        "given": "Muhammad",
+        "family": "Ibrahim",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Quentangle, London, United Kingdom"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1977-4092",
+        "authenticated-orcid": false,
+        "given": "Muhammed Sihan",
+        "family": "Haroon",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Quentangle, London, United Kingdom"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9724-4962",
+        "authenticated-orcid": false,
+        "given": "Rajagopal",
+        "family": "Nagarajan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Quentangle, London, United Kingdom"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "title": [
+      "Fuzzing, Auditing, and Formally Verifying Stateful Hash-Based Signature Verification in liboqs (Short Paper)"
+    ],
+    "container-title": [
+      "Proceedings of the 2026 ACM Conference on Post-Quantum and Quantum-based Security"
+    ],
+    "DOI": "10.1145/3839338.3857246",
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          11
+        ]
+      ]
+    },
+    "page": "267-273"
+  }
+}

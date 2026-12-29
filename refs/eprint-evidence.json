@@ -1,0 +1,182 @@
+{
+  "2612.10400": {
+    "request": "https://arxiv.org/abs/2612.10400",
+    "url": "https://arxiv.org/abs/2612.10400",
+    "status": 200,
+    "sha256": "3ddb83771268fbe0a0df0c4a50579a6ddd012ecb7ea4d80639017578c7214ace"
+  },
+  "2612.12600": {
+    "request": "https://arxiv.org/abs/2612.12600",
+    "url": "https://arxiv.org/abs/2612.12600",
+    "status": 200,
+    "sha256": "4182c2729bdfdc86fb731be8cc29055992f1f1c9c6e55e31039db7ce8cbd2082"
+  },
+  "base-plants-merkle-tree-certs-09": {
+    "request": "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/",
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/",
+    "status": 200,
+    "sha256": "45db91ea77bce593fa3258200423feff7aa005b64fdc32a3fcd5c2e43ef77216"
+  },
+  "base-tls-cert-abridge-02": {
+    "request": "https://datatracker.ietf.org/doc/draft-ietf-tls-cert-abridge/",
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-tls-cert-abridge/",
+    "status": 200,
+    "sha256": "d4248e95fc86e5c7afcbd0526823bada1ba9757d8e3f4304f128f29a27aa8d1a"
+  },
+  "base-tls-mldsa-06": {
+    "request": "https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/",
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/",
+    "status": 200,
+    "sha256": "17ba4a51e8d1b4c55b600e01456d252a96b9f016e35fd742c1ebf66ccec4b438"
+  },
+  "base-tls-trust-anchor-ids-08": {
+    "request": "https://datatracker.ietf.org/doc/draft-ietf-tls-trust-anchor-ids/",
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-tls-trust-anchor-ids/",
+    "status": 200,
+    "sha256": "7c0d9566025a12a6a32af6558de7fb17199ed7aa9dfb9b2117a3ace5f63dccc2"
+  },
+  "cloud": {
+    "request": "https://blog.cloudflare.com/sizing-up-post-quantum-signatures/",
+    "url": "https://blog.cloudflare.com/sizing-up-post-quantum-signatures/",
+    "status": 200,
+    "sha256": "13a9ebd4677d356c9d7f98f5ec01a8325742ffbb9beb5af038269a2e22651eab"
+  },
+  "doi10024": {
+    "request": "https://api.crossref.org/works/10.17487%2FRFC10024",
+    "url": "https://api.crossref.org/works/10.17487%2FRFC10024",
+    "status": 200,
+    "sha256": "6076cb1fc55e686f3f53014b46b21c3d08b9c5a53cbc1002f65bb1d4f1f28f5b"
+  },
+  "doi9846": {
+    "request": "https://api.crossref.org/works/10.17487%2FRFC9846",
+    "url": "https://api.crossref.org/works/10.17487%2FRFC9846",
+    "status": 200,
+    "sha256": "b9bc9511d1e7017c731ed3b910cfd53941aceeb027796b3d845b37e98954b84a"
+  },
+  "dt10024": {
+    "request": "https://datatracker.ietf.org/doc/rfc10024/",
+    "url": "https://datatracker.ietf.org/doc/rfc10024/",
+    "status": 200,
+    "sha256": "d4c14284620733e19ad79d7d8c781e0568e12b39b32906a726e63e628eeca986"
+  },
+  "dt9846": {
+    "request": "https://datatracker.ietf.org/doc/rfc9846/",
+    "url": "https://datatracker.ietf.org/doc/rfc9846/",
+    "status": 200,
+    "sha256": "8ab22d787e9e78083b6c68992a9bdb4cd8c417651fabcf9dcbd117fb4aa74362"
+  },
+  "ed10024": {
+    "request": "https://www.rfc-editor.org/rfc/rfc10024.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc10024.txt",
+    "status": 200,
+    "sha256": "5efcfacef53549ec4ff57450dfec28085b34cf3f34d829c541c0ddbe19230dfe"
+  },
+  "ed9846": {
+    "request": "https://www.rfc-editor.org/rfc/rfc9846.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9846.txt",
+    "status": 200,
+    "sha256": "b1bee06a814f92ca4677c85b97519be53869b2bf8edc79ade955fb51c0402b17"
+  },
+  "editor10024": {
+    "request": "https://www.rfc-editor.org/info/rfc10024/",
+    "url": "https://www.rfc-editor.org/info/rfc10024/",
+    "status": 200,
+    "sha256": "0656e13023b61614ac00d921974e6ff0ee790820af6af8cf016bb1736c3f0945"
+  },
+  "editor9846": {
+    "request": "https://www.rfc-editor.org/info/rfc9846/",
+    "url": "https://www.rfc-editor.org/info/rfc9846/",
+    "status": 200,
+    "sha256": "e91c9085b79dee1a9ef07e6904eed36c02089b1d58d4b5df1b7153e4c40be6cc"
+  },
+  "html-plants-merkle-tree-certs-09": {
+    "request": "https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09",
+    "url": "https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09",
+    "status": 200,
+    "sha256": "197a7190d2b1a570bf97d0ff47b14184ff5a758b7565e57c6ec4b2a07da4d459"
+  },
+  "html-tls-cert-abridge-02": {
+    "request": "https://datatracker.ietf.org/doc/html/draft-ietf-tls-cert-abridge-02",
+    "url": "https://datatracker.ietf.org/doc/html/draft-ietf-tls-cert-abridge-02",
+    "status": 200,
+    "sha256": "6d0752a9a9c571d5d78712377aea88eb68cab3790ca2d31ec3a45421e5920c87"
+  },
+  "html-tls-mldsa-06": {
+    "request": "https://datatracker.ietf.org/doc/html/draft-ietf-tls-mldsa-06",
+    "url": "https://datatracker.ietf.org/doc/html/draft-ietf-tls-mldsa-06",
+    "status": 200,
+    "sha256": "d58ea3308259a0b8b83083809b0f56bf45899f4d92d10f76f6ea829c0e80c1e0"
+  },
+  "html-tls-trust-anchor-ids-08": {
+    "request": "https://datatracker.ietf.org/doc/html/draft-ietf-tls-trust-anchor-ids-08",
+    "url": "https://datatracker.ietf.org/doc/html/draft-ietf-tls-trust-anchor-ids-08",
+    "status": 200,
+    "sha256": "09a00119c63aa242c974e962b500c3d5ccb7bfa7196306d86b28e58901f00aaa"
+  },
+  "html-trust-04": {
+    "request": "https://datatracker.ietf.org/doc/html/draft-davidben-tls-trust-expr-04",
+    "url": "https://datatracker.ietf.org/doc/html/draft-davidben-tls-trust-expr-04",
+    "status": 200,
+    "sha256": "319c51cd146304c39f3cc7bd52c54dcf0392500aa39b898d697ad1155c623b48"
+  },
+  "ndoi": {
+    "request": "https://api.crossref.org/works/10.14722%2Fndss.2020.24203",
+    "url": "https://api.crossref.org/works/10.14722%2Fndss.2020.24203",
+    "status": 200,
+    "sha256": "331b8a2005a502f0ee186b4e80636dacb123c458549cbf62368e30226444ee3f"
+  },
+  "ndss": {
+    "request": "https://www.ndss-symposium.org/ndss-paper/post-quantum-authentication-in-tls-1-3-a-performance-study/",
+    "url": "https://www.ndss-symposium.org/ndss-paper/post-quantum-authentication-in-tls-1-3-a-performance-study/",
+    "status": 200,
+    "sha256": "94390e1c4d7a71a6f77b636dda29b2053bf7d800ea59a369d001cb05f4ee4712"
+  },
+  "ndsspdf": {
+    "request": "https://www.ndss-symposium.org/wp-content/uploads/2020/02/24203-paper.pdf",
+    "url": "https://www.ndss-symposium.org/wp-content/uploads/2020/02/24203-paper.pdf",
+    "status": 200,
+    "sha256": "fd684225ea8856ea77346b5b40158659f352df9271807f6fae7b30032b63047f"
+  },
+  "paquin": {
+    "request": "https://www.douglas.stebila.ca/research/papers/PQCrypto-PaqSteTam20/",
+    "url": "https://www.douglas.stebila.ca/research/papers/PQCrypto-PaqSteTam20/",
+    "status": 200,
+    "sha256": "03b4ca097f96c077627c9d296974abeca2f8cf1df783d737da29e047850caeaa"
+  },
+  "paquinpdf": {
+    "request": "https://www.douglas.stebila.ca/files/research/papers/PQCrypto-PaqSteTam20.pdf",
+    "url": "https://d1kjwivbowugqa.cloudfront.net/files/research/papers/PQCrypto-PaqSteTam20.pdf",
+    "status": 200,
+    "sha256": "440dd8cab4fa5993a7777d594cbdb606c2b9b4b19f37a5794da3b39823d90a83"
+  },
+  "pdoi": {
+    "request": "https://api.crossref.org/works/10.1007%2F978-3-030-44223-1_5",
+    "url": "https://api.crossref.org/works/10.1007%2F978-3-030-44223-1_5",
+    "status": 200,
+    "sha256": "aa9a431bc0752df31df9194de0ec7b7af0ccc83c7aa8374868bca0043910673f"
+  },
+  "text-plants-merkle-tree-certs-09": {
+    "request": "https://www.ietf.org/archive/id/draft-ietf-plants-merkle-tree-certs-09.txt",
+    "url": "https://www.ietf.org/archive/id/draft-ietf-plants-merkle-tree-certs-09.txt",
+    "status": 200,
+    "sha256": "45235b15b62b4a8a163183e8bf66782b4f96f15eca6614cffddc6c7b1197659c"
+  },
+  "text-tls-cert-abridge-02": {
+    "request": "https://www.ietf.org/archive/id/draft-ietf-tls-cert-abridge-02.txt",
+    "url": "https://www.ietf.org/archive/id/draft-ietf-tls-cert-abridge-02.txt",
+    "status": 200,
+    "sha256": "430b15cefb11487ae170efb5ba773d7976b296a6491ec0b897e44eed76156087"
+  },
+  "text-tls-mldsa-06": {
+    "request": "https://www.ietf.org/archive/id/draft-ietf-tls-mldsa-06.txt",
+    "url": "https://www.ietf.org/archive/id/draft-ietf-tls-mldsa-06.txt",
+    "status": 200,
+    "sha256": "757d524c02e6753fcb3645cfb443e0a3d2d7533ff4000d80f4349080a1c4a587"
+  },
+  "text-tls-trust-anchor-ids-08": {
+    "request": "https://www.ietf.org/archive/id/draft-ietf-tls-trust-anchor-ids-08.txt",
+    "url": "https://www.ietf.org/archive/id/draft-ietf-tls-trust-anchor-ids-08.txt",
+    "status": 200,
+    "sha256": "4c2ab3ecbbec0efc3f538a9f049669f6602f8fcce3676ebc842863be75190140"
+  }
+}
