@@ -1,8 +1,10 @@
-# When a Shorter ClientHello Costs a Round Trip in Post-Quantum QUIC
+# Why Sending One Byte Less Can Slow Down a Secure Connection
+
+## A Study of Post-Quantum QUIC
 
 Vishnu Ajith, Quentangle, United Kingdom
 
-In the compact ML-DSA-44 configuration, the extra ClientHello byte starts a second padded datagram. Its additional send credit covers a cached chain but still leaves a full chain waiting for feedback. The 21.51 ms estimate measures the difference between the two shortening penalties across simulated impaired paths. It is not a general latency saving.
+When an app sends less data to start a secure QUIC connection, the server may have to wait longer to send its certificates. In the ML-DSA-44 experiment, removing a single byte eliminated a padded datagram and halved the server's initial send allowance. The mean delay on a simulated loss-free path rose from 41.0 to 60.7 ms for a client that already held the intermediate certificate. Across three simulated paths with loss, the mean penalty for shortening was 21.51 ms greater with the intermediate cached than with the full chain.
 
 [Read the paper](paper/PQC-Budget-MDPI.pdf) · [Analysis plan](PREREG_PQC.md) · [Paired follow-up](FOLLOWUP.md) · [Reference checks](CITATIONS_CHECK.md)
 
