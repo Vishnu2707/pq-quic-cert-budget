@@ -1,0 +1,174 @@
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+/workspace/field/budget/work/sample/../../analyze.py:25: PerformanceWarning: indexing past lexsort depth may impact performance.
+  v[K,arm]=stat(a[K,arm][main].values,outcome)-stat(a[K,arm]['EC-EC'].values,outcome)
+estimate path
+clean       19.539280
+radio       18.747283
+timed1     -25.825019
+timed8     -32.724381
+impaired   -13.267373
+dtype: float64 [-114.45851208   79.36356   ]
+discordance blocks    1
+rounds    1
+dtype: int64
+prediction shortactual  False  True 
+short                    
+False          214      0
+True             0    362
+median savings z
+0    0.000000
+1    2.460172
+2    2.527817
+3    2.460172
+Name: saving, dtype: float64
+over K
+0    5
+1    5
+2    5
+Name: over, dtype: int64
+pressure p      D     K
+44-44  1200  0    11651.0
+             1    12788.0
+             2    12788.0
+       1452  0    11555.0
+             1    12691.0
+             2    12691.0
+65-65  1200  0    15790.0
+             1    16927.0
+             2    16927.0
+       1452  0    15646.0
+             1    16782.0
+             2    16782.0
+87-87  1200  0    21222.0
+             1    22359.0
+             2    22359.0
+       1452  0    21078.0
+             1    22214.0
+             2    22214.0
+Name: wire, dtype: float64
+   289 data/boundary.csv
+    73 data/cliff.csv
+   625 data/grid.csv
+   193 data/ng.csv
+    25 data/order.csv
+   129 data/paired.csv
+     3 data/slh.csv
+   577 data/timed.csv
+  1914 total

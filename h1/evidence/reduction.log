@@ -1,0 +1,40 @@
+all 4536
+ssl-classic one 0 163 272 272 0 0 7
+ssl-one split 33 161 1448 1448 33 0 41
+ssl-long split 49 161 3102 3102 49 0 61
+ssl-two split 25 163 1494 1494 25 0 45
+aio split 61 326 1465 1465 61 0 97
+aio-long split 101 322 3073 3073 101 0 140
+curl-classic one 216 216 221 221 0 216 18
+curl-ech split 216 216 1629 1725 45 171 226
+curl-two split 216 216 1439 1439 43 173 229
+ng one 0 647 362 362 0 0 22
+ng unknown 0 1 0 0 0 0 0
+pico split 119 648 1450 1453 119 0 153
+go-one split 213 213 1473 1488 213 0 233
+go-long split 217 217 3119 3134 217 0 232
+go-two split 218 218 1511 1526 218 0 235
+quiche split 7 648 1477 1477 7 0 84
+clean 504
+ssl-classic one 0 17 272 272 0 0 0
+ssl-one split 0 20 1448 1448 0 0 0
+ssl-two split 0 18 1494 1494 0 0 0
+curl-classic one 24 24 221 221 0 24 0
+curl-two split 23 23 1439 1439 0 23 25
+no_up_loss 3594
+ssl-classic one 0 143 272 272 0 0 6
+ssl-one split 14 118 1448 1448 14 0 22
+ssl-two split 14 138 1494 1494 14 0 24
+curl-classic one 173 173 221 221 0 173 6
+curl-two split 160 160 1439 1439 24 136 170
+no_loss 3120
+ssl-classic one 0 132 272 272 0 0 0
+ssl-one split 10 100 1448 1448 10 0 12
+ssl-two split 11 119 1494 1494 11 0 13
+curl-classic one 159 159 221 221 0 159 2
+curl-two split 134 134 1439 1439 17 117 136
+[{'delivery': 'one', 'n': 1026, 'Hmin': 221, 'Hmax': 362, 'allnew': 216, 'repeat': 3, 'mixed': 0, 'postgap': 0, 'temporary': 216, 'pending': 3, 'probe_pings': 47, 'echo': 1026, 'pct': 21.05263157894737}, {'delivery': 'split', 'n': 3509, 'Hmin': 1439, 'Hmax': 3134, 'allnew': 1475, 'repeat': 159, 'mixed': 0, 'postgap': 1131, 'temporary': 344, 'pending': 139, 'probe_pings': 1776, 'echo': 3509, 'pct': 42.034767740096896}, {'delivery': 'unknown', 'n': 1, 'Hmin': 0, 'Hmax': 0, 'allnew': 0, 'repeat': 0, 'mixed': 0, 'postgap': 0, 'temporary': 0, 'pending': 0, 'probe_pings': 0, 'echo': 0, 'pct': ''}]
+gap on new read vs callback 1
+request where CRYPTO pending 0
+R0 overall fraction of all-new requests on split 0.8722649319929036
+curl-classic requests with probe PING 9

@@ -1,0 +1,21 @@
+block 182 [[[[137, 151], [110, 123], [151, 165], [214, 217], [179, 193], [123, 137], [0, 110], [207, 214], [165, 179], [217, 221], [193, 207]], 1, 0, 1, 1200]]
+Number of contributing UDP reads and request rates
+0 0 1 0.0
+1 216 1026 21.05263157894737
+2 1108 2809 39.44464222143112
+3 366 699 52.36051502145923
+4 1 1 100.0
+curl-classic with exactly one CRYPTO read 216
+curl-classic multi-frame first read 216
+curl-classic Clean attempts 24
+curl-classic Clean with a PING 0
+curl-two Clean attempts 23
+curl-two Clean with a PING 23
+First nonadvancing frame replay, read discrepancies 0 []
+Rows with one prior-trigger exception [('2608', 'aio-long')]
+Verified the independent set reconstruction for every attempt.
+Descriptive Clean check on the ordinary BoringSSL variants
+curl-classic H, number of first-read frames, callback, pre after read 1, PINGs through endpoint
+Counter({(221, 11, 1, 1200, 0): 6, (221, 11, 1, 1546, 0): 6, (221, 11, 1, 2254, 0): 4, (221, 11, 1, 1269, 0): 4, (221, 11, 1, 3600, 0): 4})
+curl-two H, number of first-read frames, callback, pre after read 1, PINGs through endpoint
+Counter({(1439, 11, 1, 1200, 1): 22, (1439, 11, 1, 1200, 3): 1})

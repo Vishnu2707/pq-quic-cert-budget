@@ -1,0 +1,56 @@
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+estimate path
+clean       19.539280
+radio       21.920625
+timed1      27.058511
+timed8      15.558036
+impaired    21.512391
+dtype: float64 [ 8.76102132 34.41628548]
+discordance blocks    1
+rounds    1
+dtype: int64
+prediction shortactual  False  True 
+short                    
+False          214      0
+True             0    362
+median savings z
+0    0.000000
+1    2.472471
+2    2.501069
+3    2.460172
+Name: saving, dtype: float64
+over K
+0    5
+1    5
+2    5
+Name: over, dtype: int64
+pressure p      D     K
+44-44  1200  0    11651.0
+             1    12788.0
+             2    12788.0
+       1452  0    11555.0
+             1    12691.0
+             2    12691.0
+65-65  1200  0    15790.0
+             1    16927.0
+             2    16927.0
+       1452  0    15646.0
+             1    16782.0
+             2    16782.0
+87-87  1200  0    21222.0
+             1    22359.0
+             2    22359.0
+       1452  0    21078.0
+             1    22214.0
+             2    22214.0
+Name: wire, dtype: float64
+   289 data/boundary.csv
+    73 data/cliff.csv
+   625 data/grid.csv
+   193 data/ng.csv
+    25 data/order.csv
+  4097 data/paired.csv
+     3 data/slh.csv
+   577 data/timed.csv
+    34 data/timeline.csv
+  5916 total

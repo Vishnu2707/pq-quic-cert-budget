@@ -1,0 +1,4 @@
+delivery,n,Hmin,Hmax,allnew,repeat,mixed,postgap,temporary,pending,probe_pings,echo,pct
+one,1026,221,362,216,3,0,0,216,3,47,1026,21.05263157894737
+split,3509,1439,3134,1475,159,0,1131,344,139,1776,3509,42.034767740096896
+unknown,1,0,0,0,0,0,0,0,0,0,0,

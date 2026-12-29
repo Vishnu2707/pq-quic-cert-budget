@@ -1,0 +1,110 @@
+{
+  "commit": "a62dfafe3dfb138ac54fb71f1f80dd20fcaf2b37",
+  "retained": {
+    "tex/abstract.tex": [
+      9,
+      "200953801b03a2c50b3cece5e3ebb36dbf840be9c77db25f6e8d43d73b3a24be"
+    ],
+    "tex/acm.tex": [
+      5,
+      "f7a10a8153becaa3178760584f84f05cfe1cd2db29b5957f25592515ac0519cc"
+    ],
+    "tex/archive.tex": [
+      25,
+      "c389b26134d29353dda8a6d926b78f2968867a488752061b35784fdcb5b948fa"
+    ],
+    "tex/body.tex": [
+      142,
+      "515ec9caf5827226dccc1cc5b31254af6bb44de8a91782cd58c633374e3b2c9b"
+    ],
+    "tex/chains.tex": [
+      86,
+      "56cabc9b707c22a1bd3df76218f9e817237af47b4d2adfb3000c1bb12dc79a64"
+    ],
+    "tex/chaintable.tex": [
+      2,
+      "354ff2362bcb33a0bb976f301eac6a32a922a399aac14667f0a20b5efbf9370e"
+    ],
+    "tex/choice.tex": [
+      31,
+      "42a5bedda0fde178c4dccf6c960b2b1f26b39dd5ef96c74a45025a551444c5dc"
+    ],
+    "tex/deploytable.tex": [
+      8,
+      "b0297f46e6f5003c29777641d7b10a07948cef6a7edd33aa9784aaee38430e45"
+    ],
+    "tex/effect.tex": [
+      19,
+      "8b07e40c5d64aa17d8a8d15c2fd457159e2920d98b05e2cbd62183e8faa4edb2"
+    ],
+    "tex/lncs.tex": [
+      5,
+      "f7a10a8153becaa3178760584f84f05cfe1cd2db29b5957f25592515ac0519cc"
+    ],
+    "tex/notes.tex": [
+      3,
+      "4260d08441ed80c42eafd4bd35754bc7a06f47fa09aad90f116e073200fdb4c8"
+    ],
+    "tex/paths.tex": [
+      52,
+      "b0668f480e2e4e6dc72cb8119b03c95bc06ede51ca3a6f60730175d5f1d6bb86"
+    ],
+    "tex/pathtable.tex": [
+      6,
+      "7604ccac5b22c381ec9af26c9b3b5061485ac939dc3896e850cba2fca6d7ac06"
+    ],
+    "tex/recheck.tex": [
+      15,
+      "df88bff2779b7e088513a9e0242593ebd1597229fad0c5aa2274b91c46fa63ca"
+    ],
+    "tex/results.tex": [
+      126,
+      "b94f88231b4d91aa457bb3c845ca5693638b5247b2df2a96c785599403dd3c69"
+    ],
+    "tex/short.tex": [
+      193,
+      "2b3fcb8a4476c78656b1f9cf3184f0ab127ec1026f36d2338180e2b1a058d79d"
+    ],
+    "tex/shortextra.tex": [
+      74,
+      "8fc829ad820e3669231228bf433720c8ff4d3f6ae0e12c99cdc7ea0a26ed3282"
+    ]
+  },
+  "csv": {
+    "data/boundary.csv": "0ef91b38aab48af65a764163ad1296282bf830d4fd13583e0b12ca81295bd1b8",
+    "data/cliff.csv": "c3ce2b0a8c01696b8fe130653d93dce95c82d7c08097868f86a5ddc2490fdae7",
+    "data/fresh.csv": "f22192ade3235ce254a214e2fc986d06d8e1eab1051139f339b386bf84f1d2b6",
+    "data/grid.csv": "b954f5a52208be8af55e12451c01bb58ff61e81cd30f63ba683c6ae0d25f046f",
+    "data/ng.csv": "c85c6053f0a40922fb79123a6a6721e0f9872a3148c0bccc8af32cfaf0d61366",
+    "data/order.csv": "d23c8555e134e67e07610d0dbb999a62daad895889365074f7f35a8f27c5106d",
+    "data/paired.csv": "ada2feb33ff35560b808d37ebd0f7d587b05dba7ceae7bcb216dbf3a2446e4bc",
+    "data/recheck.csv": "a520b7cd190022743782d3c833a8007ed3ea75c56f73b5d950a0027a92d744ef",
+    "data/slh.csv": "b49afc6538becab3d7aa179ebbfcac12360575d6b833cc90446e85a813c09522",
+    "data/timed.csv": "e3e5170682e289bb029cf5ec782a95c952affef2263873d96cd1074f704bd691",
+    "data/timeline.csv": "d9f8fcc4c85fefcb6d7813e1fa62a2f766519809e4583f484672655ed289edd7",
+    "tables/cliff.csv": "43a6102f20eac304563919ca4cdbabb88840b986d8199ae20f908082b2ab3c10",
+    "tables/contrasts.csv": "55e3b08b480a2d86d93394a9c2d3da12096487087adb5c313e9a0c8f8fd4feac",
+    "tables/demand.csv": "6200d5da460b70179c95fe87fd21109f092967d1aa6b280f4757c768be46eadc",
+    "tables/models.csv": "6bcf28addd6b1a2c43b6f98acd310f753e9545ba35e1fa7c692de31d837b8764",
+    "tables/order.csv": "5b413f9d1414c9967c2349d8310bf0357464bfb065604301b60ba762ede28b60",
+    "tables/pairs.csv": "c9a8be4831a518a001e9242b90d775a1714483290b122f6b79d0a545cf3d43a3",
+    "tables/paths.csv": "86fcf30419cdfa94548c6474d3b645866221846e1577fc62120e8f1e9a9a1861",
+    "tables/policy.csv": "e25d683d2ebad50490149c1e9fda8d78ab4cd419d7a4f818edb399a15cfd9557",
+    "tables/policy95.csv": "78f94528cd93c9e4ee51bd851209c63b6f3df824f0b6600272004f4f886125b6",
+    "tables/rank.csv": "c5969911f6fd38e35feaffc4646e0d9694d223b84346799844ce42c114ac889e",
+    "tables/replication.csv": "827c46e86539f564bd072d419d41746b85424c0c9dde059807663b87e7c0c4fe",
+    "h1/tables/bands.csv": "a25c0835bb16f288f96b45336983f9bfb504a0bd6156eea341db50d69dd93e91",
+    "h1/tables/by_count.csv": "25ca022c02f5ea156cfde2053570ea75b2b8fa57cacf123e4973608c634564a7",
+    "h1/tables/connections.csv": "b7dd882a0aabb9b0247b81be23ebf4e55aa938cd1aa36208e037be15a6879333",
+    "h1/tables/contributions.csv": "09c42b78db5e6e53e0004bce5a03a713c143d3b8e9ba2d8a5f0f44818f9d46e4",
+    "h1/tables/delivery.csv": "0e41b8f2fd468dbe193b36268835585137ba5fdf1fa53f1388d49b16a56ef046",
+    "h1/tables/paths.csv": "f444cc2e92e6d8fb0e3ad58a995e101f34dfbf07bce68331ceb0f5c99fddfdb6",
+    "h1/tables/sensitivity_all.csv": "25c2cd104179ba0e3e3962b83dc33f8e61e38192fc9edbf5e0f8540c30cd7d8c",
+    "h1/tables/sensitivity_clean.csv": "f20e3de3108e74d51918b613a402317abff4a4b75b8b13ea473910c432735ba5",
+    "h1/tables/sensitivity_no_loss.csv": "884b72275e112f9592afe2dbe6cca30a752a613ce3b0c07973cfc46f418483f2",
+    "h1/tables/sensitivity_no_up_loss.csv": "ed144b37e3be046d598d3392926eefccae9a45e46a6b6cbc4776ebda4fcd0cf2",
+    "h1/tables/shares.csv": "16fd5b570adf9fe146ea9b8b6372cf33e6e173aba01709eaf193758dccda1373",
+    "h1/tables/size_exact.csv": "9e385d366176ff087d8944c6cde62602df337c49f4924849b7d40d188596a16e",
+    "h1/tables/variants.csv": "25c2cd104179ba0e3e3962b83dc33f8e61e38192fc9edbf5e0f8540c30cd7d8c"
+  }
+}

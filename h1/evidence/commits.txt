@@ -1,0 +1,4 @@
+164136b 2026-12-29 02:23:25 +0000 Present the first-look decision and mark missing length rates undefined
+fb99228 2026-12-29 02:22:22 +0000 Check the first stalled frame independently and document the Decision A stop
+0a8d3f0 2026-12-29 02:21:13 +0000 Reconstruct ClientHello delivery from default-arm ranges and retain classical counterexamples
+c766212 2026-12-29 02:19:44 +0000 Register PQ migration hypotheses and stop rules before the first look

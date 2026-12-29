@@ -1,0 +1,16 @@
+build,key,variant,delivery,n,Hmin,Hmax,allnew,repeat,mixed,postgap,temporary,pending,probe_pings,echo,pct
+OpenSSL,K0,ssl-classic,one,132,272,272,0,0,0,0,0,0,0,132,0.0
+OpenSSL,K1,ssl-one,split,100,1448,1448,10,0,0,10,0,0,12,100,10.0
+OpenSSL,K2,ssl-long,split,101,3102,3102,23,0,0,23,0,0,23,101,22.77227722772277
+OpenSSL,K2,ssl-two,split,119,1494,1494,11,0,0,11,0,0,13,119,9.243697478991596
+aioquic,K2,aio,split,220,1465,1465,27,35,0,27,0,35,27,220,12.272727272727273
+aioquic,K2,aio-long,split,223,3073,3073,56,20,0,56,0,20,62,223,25.112107623318387
+ngtcp2/BoringSSL,K0,curl-classic,one,159,221,221,159,0,0,0,159,0,2,159,100.0
+ngtcp2/BoringSSL,K2,curl-ech,split,152,1629,1725,152,0,0,26,126,0,156,152,100.0
+ngtcp2/BoringSSL,K2,curl-two,split,134,1439,1439,134,0,0,17,117,0,136,134,100.0
+ngtcp2/GnuTLS,classical pair,ng,one,508,362,362,0,0,0,0,0,0,0,508,0.0
+picoquic,K1,pico,split,460,1450,1453,70,1,0,70,0,1,72,460,15.217391304347826
+quic-go,K1,go-one,split,137,1473,1488,137,0,0,137,0,0,141,137,100.0
+quic-go,K2,go-long,split,144,3119,3134,144,0,0,144,0,0,144,144,100.0
+quic-go,K2,go-two,split,128,1511,1526,128,0,0,128,0,0,128,128,100.0
+quiche,K2,quiche,split,403,1477,1477,0,3,0,0,0,3,2,403,0.0
