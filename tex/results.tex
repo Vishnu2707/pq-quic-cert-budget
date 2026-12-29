@@ -1,0 +1,116 @@
+\section{When one byte changes the number of exchanges}
+\subsection{Where the opening message splits}
+At both planned datagram sizes the ordinary K1 opening splits. I therefore varied the maximum payload in a separate exploratory sweep. Between 1,485 and 1,486 bytes, the 1,438-byte opening first fits in a single datagram. With a 44-EC chain both servers move from zero to one feedback round (Fig.~\ref{fig:threshold}). Such payloads can exceed a conventional path MTU. The calibrated flight stays close to 6.55\,kB as the allowance falls by nearly half. A second test holds the maximum at 1,452 bytes and varies only the client offer.
+
+\studyfig{threshold}{Opening credit and flight size across the datagram boundary.}
+
+I used a compact hybrid client that offers only the ML-DSA-44 signature scheme, omits version information and leaves two acknowledgment parameters at their defaults. It negotiates the same application protocol throughout. Varying the length of an unused alternative protocol produces openings from 1,403 through 1,406 bytes. The packetizer has space for 1,404 CRYPTO bytes in its first Initial. The 1,405th byte starts a second padded Initial. No independent application data is sent before the handshake.
+
+In Figure~\ref{fig:timeline} the dashed segment marks the wait for feedback. A square inside a circle means the server finished sending at assembly. The ML-DSA-44 rows use the compact client. With the issuer cached, the first specimen needs 8,447 server bytes on aioquic. The short opening earns 4,356. The long opening leaves 8,663 after the initial acknowledgment. On the native server the long case sends 8,672 before validation, leaving just 40 bytes of nominal credit. Both servers complete the long case without another client message and wait once in the short case. All three specimens show this transition. A full ML-DSA-44 chain needs feedback with either opening. The shorter message is costly only in the intermediate range in (\ref{band}).
+
+\subsection{How long did the client wait?}
+I fixed the follow-up design after finding this transition. The test uses 256 fresh seeds and one new chain per seed, shared across the four paths, both cache states and both lengths. All 4,096 connections use the default aioquic server without compression. Let $T_{h,c}$ denote verified echo time for opening length $h$ and issuer state $c$. Within a seed and path I compute
+\begin{align}
+ d_c &= T_{1404,c}-T_{1405,c},\\
+ Q &= d_{\rm warm}-d_{\rm full}.
+\end{align}
+A positive $d_c$ means the client waited longer after sending the shorter message. The quantity $Q$ asks how much that penalty changed when the client already held the intermediate. I average $Q$ equally across the three impaired paths and then across seeds. I resample whole seeds 30,000 times for the percentile interval. I use the loss-free path separately to check the mechanism.
+
+\input{pathtable}
+
+On the loss-free path, the mean time to a verified echo rose from 41.0 to 60.7\,ms when the client shortened its message and had the intermediate cached (Table~\ref{tab:paths}). With the full chain the corresponding means were 60.8 and 61.1\,ms. The server had to wait in both full-chain cases.
+
+Across the three impaired paths, the mean difference between the two shortening penalties was 21.51\,ms (95\% interval 8.76 to 34.42\,ms). The second set of seeds gave 22.44\,ms. The Radio path illustrates why the cache matters. Sending the longer message increased mean time by 3.1\,ms with the full chain and reduced it by 18.8\,ms with the intermediate cached. In the cached case, the longer message also cost the client an extra 2,037 to 2,125 bytes on average across the impaired paths, including retransmissions and later traffic.
+
+\input{recheck}
+
+\twin{paired}{intervals}{How the delay varies across connections and repeated tests.}
+
+Each curve pools 768 seed-path pairs. Positive differences favor the longer opening. The full range is linear near zero with logarithmic tails, and the detail uses a linear scale. The interval plot separates the eight-seed diagnostic, the primary run, its repeat and the fresh block. The repeat shares the primary seeds.
+
+Even with the intermediate cached, the longer message was slower in 339 of 768 impaired pairs. The mean penalty for shortening was 23.93\,ms, but the median was only 2.85\,ms (Figure~\ref{fig:paired}). A relatively small number of long waits can strongly affect the mean. Across seeds the median value of $Q$ was 5.32\,ms. Omitting one seed at a time gave mean estimates from 20.24 to 22.79\,ms. Sending another datagram exposes it to loss, and the full chain still requires feedback. These results give little reason to pad every connection.
+
+\section{Does early recovery explain the cost?}\label{sec:loopback}
+\subsection{What seven client builds revealed}
+An Initial CRYPTO frame can carry bytes above a gap. The stream receiver records them without delivering a contiguous prefix to TLS. In aioquic 1.10.0 the absence of a delivery event can request early acceleration. A read is \emph{all new} if its nonempty union of Initial offsets is disjoint from the history before that UDP read. A request on such a read does not establish that a retransmission occurred. RFC 9002 discusses an early send for duplicate CRYPTO \cite{loss}. A gap alone is insufficient evidence of a duplicate.
+
+The loopback experiment used local clients and an instrumented aioquic server. The seven builds were OpenSSL, aioquic, quic-go, picoquic, quiche and ngtcp2 linked separately to BoringSSL and GnuTLS. The two worker logs recorded the ranges of handshake bytes delivered on each UDP read and calls to the early-send hook. The workers divided the workload. They were not different treatment groups.
+
+For H1, I selected the default receiver arm from each of 4,536 matched blocks. The archive includes extended protocol lists and encrypted ClientHello variants. Table~\ref{tab:h1} restricts the counts to ordinary variants. The original records lack virtual clocks and direct observations of blocked writes, so they cannot answer H2 through H4. One attempt had no observable ClientHello. Among classified attempts, 216 of 1,026 single-delivery attempts and 1,475 of 3,509 split attempts contained an all-new request. Delivery counts datagrams contributing new bytes through complete coverage. It need not reproduce the original emission count under loss.
+
+\begin{table}[tb]
+\caption{All-new requests per classified attempt by ordinary client variant. Extended protocol lists and ECH variants are excluded here. GnuTLS offered X25519 and P-256 separately from K0. Blank cells lack a comparison.}
+\label{tab:h1}\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Client&K0&K1&K2\\\midrule
+\tabinput archive.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+The ngtcp2/BoringSSL client triggers the request on every ordinary dual-share attempt and every single-datagram X25519 attempt (Table~\ref{tab:h1}). Frame order can temporarily leave a gap inside a single read. OpenSSL supplies a different contrast. Its K1 rate exceeds K0, yet none of its 20 clean K1 attempts triggered the callback. Thus splitting is neither necessary nor sufficient. The pooled association confounds client build and offer. I stopped the planned multi-client extension at this decision point and did not fit a population model to the selected variants.
+
+\subsection{What changes when the first two datagrams arrive in reverse order?}
+I replayed the order of two naturally emitted Initial datagrams in memory, delaying the first by one millisecond. At 1,200 bytes the K1 and equal-length classical K4 openings each trigger one all-new callback on the default aioquic server in reverse order and none in order. For K1 with ML-DSA-65 the first reverse-order write is 1,200 bytes by default and 49 under either filter. With ngtcp2 the reverse-order opening enters Retry handling. The duplicate branch requires the frame end to be at or below the contiguous frontier. A Retry and a probe are different outcomes. Six additional source inspections are documented separately. They provide no experimental server rates.
+
+R0 leaves acceleration unchanged. R1 requires a frame ending within the delivered prefix. R2 defers the decision until the read ends and suppresses it if any offset is new. Its 8,192-bit history falls back to ordinary behavior on overflow. Each suppressed candidate releases the one-shot latch for a future eligible read. Ordinary timeout recovery remains enabled.
+
+\begin{table}[tb]
+\caption{Interaction of the offer and credential on the cost of R0 relative to R2, K1 versus K0. Intervals use the family adjustments described in the text. The zero request interaction is an exact sample tie.}
+\label{tab:did}\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Outcome&Estimate&Lower&Upper\\\midrule
+\tabinput effect.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+I crossed three offers, four homogeneous profiles (EC and the three ML-DSA levels), three receivers, four paths and 64 independent seed blocks at $D=1{,}200$. This gives 9,216 connections. For outcome $Y$ let $C_{k,p}$ be R0 minus the filtered receiver under offer $k$ and profile $p$. The primary interaction is
+\begin{equation}
+ \overline{(C_{1,p}-C_{0,p})}_{p\in{\rm ML}}-
+ (C_{1,\rm EC}-C_{0,\rm EC}).
+\end{equation}
+I repeat it for K2 and for each filter. The primary endpoints are honored all-new requests, prevalidation server bytes, blocks and feedback depth. Whole-seed bootstrap intervals use 30,000 draws and two-sided Bonferroni correction over 16 contrasts at family level 0.05. Secondary timing contrasts use the pooled marginal 95th percentile or mean within each algorithm class. For equivalence the two one-sided bootstrap tests each use $0.05/8$ with margins of 5\,ms for means and 15\,ms for percentiles. No timing contrast passes both tests.
+
+Under K1, R0 honors 140 all-new requests in 1,024 attempts. Neither filter honors any. The same counts hold for K2. K0 produces none. The all-new cost differs by offer but its contrast does not change across certificate classes. The intervals for bytes and blocks include zero (Table~\ref{tab:did}). H3 therefore remains unresolved. The filters stopped those requests, but the evidence does not establish that they prevented blocked sends or improved connection times.
+
+\section{What to test before a client update}
+\input{deploytable}
+
+Raising the ceiling to 1,452 bytes, caching the intermediate and using Brotli saved 6,105 bytes, yet the server still needed a reply (Table~\ref{tab:deploy}). Raising the ceiling alone saved just 145 bytes and prevented one blocked send. It met H4 without saving a round trip. The filters had no effect on the ordered trace because no callback fired.
+
+Start with the trust policy. A level 44 issuer and root cannot simply replace level 65 credentials if the service requires the higher security level. A mixed chain with an EC issuer still depends on classical authentication.
+
+Repeat the test at the smallest supported datagram size and at the intended ceiling. At level 44, caching the intermediate left roughly 8.54\,kB to send at a 1,200-byte ceiling, still too much. At 1,452 bytes that same cached chain fit when the client sent two datagrams.
+
+Include cache misses, upstream traffic and slow connections in the comparison. Near the boundary, even a small saving from compression can matter.
+
+\subsection{Size models for future credentials}
+I also calculated two hypothetical sizes. The first replaces the issuer entry with a four-byte reference. The second removes that entry and the issuer's signature on the leaf, then adds 128 bytes of metadata and 20 or 30 sibling hashes of 32 bytes each. Both retain the leaf key and CertificateVerify. Neither calculation includes new framing, negotiation or proof verification.
+
+For ML-DSA-65 at 1,200 bytes, the reference model leaves 10,529 TLS bytes and the shorter tree model leaves 7,984. Both exceed 7,151 even before QUIC overhead. For level 44 the latter gives 6,455. That number alone cannot establish a fit. I assign no measured delay or avoided block to either model.
+
+\section{What the formal checks cover}
+\subsection{Recognizing a byte the receiver has already seen}
+Let $V$ be the set of marked offsets and $X$ the offsets visited in one read. The retained Coq classification theorem states that the final map marks $V\cup X$. With the freshness flag initially false, it remains false exactly when $X\subseteq V$. Induction over the visit list uses the old bit before marking each offset. This argument permits repeated and overlapping visits.
+
+The suppression bound follows from the number of unmarked bits. In one bitmap lifetime of length $L$, with initial set $V_0$, at most $L-|V_0|$ reads can suppress a candidate. Each suppression consumes at least one unset bit. Overflow disables later suppression. If a single eligible frame ends at or below a fully marked frontier, it contains no new byte and R2 cannot suppress it. The archived Coq scripts and bounded C harnesses concern those models and an earlier adapter. They do not verify the TLS extensions or either full transport.
+
+\subsection{Can the exchange finish under each recovery policy?}
+The accompanying TLA+ model represents two opening fragments, one optional probe and ten units of response. A successfully delivered Initial adds one receive unit up to eleven. A lost message leaves the modeled state unchanged. Under each policy a response write spends one unit and requires credit until validation. The model allows validation after the first response unit. Successful retries of both fragments, enabled writes, validation and completion are weakly fair. This abstracts a functioning probe timeout and eventual delivery. It excludes permanent outages and repeated resets.
+
+TLC explored 925 distinct states. It found no prevalidation violation of $s+q\le3r$ for response units $s$, probe cost $q$ and received units $r$. Every fair execution finished under each policy. Progress follows here because two delivered fragments buy six units, at most one is spent on a probe, and one response unit suffices to enable validation. The guarantee applies to the model under these assumptions. It gives no bound on delay or traffic and does not prove that an implementation always finishes.
+
+\section{Related work and limitations}
+QUIC studies have measured certificate size \cite{naw}, early acknowledgments \cite{ack} and cryptographic costs \cite{kempf}. Rahul et al.\ compare hybrid offers and credential sizes against the send limit \cite{rah}. Tolokoum et al.\ model latency thresholds in TLS and QUIC \cite{tol}. My comparison holds the key exchange fixed and asks whether the same one-byte change matters when a client already has the intermediate.
+
+\input{position}
+
+My earlier study with Ibrahim, Haroon and Nagarajan examined stateful hash-based signature verification in liboqs \cite{ajith}. The proofs here concern QUIC byte ranges and send decisions.
+
+These are laboratory results. Certificate extensions, names and connection identifiers can shift the boundary. The timing tests used aioquic, assumed reliable cache hits in the warm case and excluded processing and queueing outside the simulated links. The frequency of this effect on live networks and its size under loss on ngtcp2 remain unknown.
+
+\section{Conclusions}
+If the bank tested only new installations, it could miss the delay. A new client needed the full chain and waited either way. A returning client that had saved the intermediate avoided a round trip until the update removed the second datagram.
+
+A practical release test is to capture the first exchange before and after the update, once with an empty cache and once with the intermediate present. Alongside the bytes saved, record how long the client waits for a verified reply.
+
+\textbf{Reproducibility.} The package includes trial records, analysis plans, source changes, a reduced run, figure and table scripts, and formal checks.

@@ -1,0 +1,14 @@
+\urlstyle{tt}
+\DisableLigatures{encoding=*,family=\ttdefault}
+\newcommand{\draftid}[1]{\mbox{\href{https://datatracker.ietf.org/doc/html/#1}{\nolinkurl{#1}}}}
+\newcommand{\studyfig}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.65\linewidth]{../figures/#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}
+\newcommand{\paperdoi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}}
+\makeatletter\let\tabinput\@@input\makeatother
+
+\newcommand{\twin}[3]{%
+\begin{figure}[htbp]\centering
+\includegraphics[width=.493\linewidth]{../figures/#1.pdf}\hfill
+\includegraphics[width=.493\linewidth]{../figures/#2.pdf}
+\caption{#3}\label{fig:#1}\label{fig:#2}
+\end{figure}}

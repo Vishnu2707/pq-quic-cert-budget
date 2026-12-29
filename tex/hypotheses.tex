@@ -1,0 +1,14 @@
+\subsection{Hypotheses and decision rules}
+The first prediction concerns the earlier client traces. The other three concern the certificate experiments. I discovered the one-byte boundary while exploring the data, then specified a separate timing test using fresh random seeds.
+
+\noindent\textbf{H1. Split delivery explains early requests.}
+If splitting the ClientHello explains most early send requests, those requests should be rare when the same client sends a classical opening in one datagram. I counted a request as \emph{all new} when every Initial CRYPTO offset on that read was previously unseen. The plan specified a counterexample if a build with at least 30 attempts in each group had a single-delivery classical rate above 5\% and at least as high as its split hybrid rate.
+
+\noindent\textbf{H2. Full ML-DSA chains exceed the allowance more often.}
+For each offer, I compare the fraction of uncompressed flights above $9D$ for homogeneous ML-DSA chains with the fraction for P-256 and RSA controls. I test compression separately. The prediction for each codec is a median reduction below 10\% in ML-DSA flight bytes.
+
+\noindent\textbf{H3. Hybrid offers and larger chains increase the cost of early requests.}
+I measure how much filtering early requests saves in bytes and blocked writes. Switching from classical to hybrid key exchange should increase both savings more for ML-DSA chains than for P-256. Both interaction estimates must be positive with adjusted intervals above zero. An interval spanning zero leaves that endpoint unresolved.
+
+\noindent\textbf{H4. A feasible deployment change can save bytes without adding a wait.}
+At least one change allowed by the trust policy and path must reduce flight bytes without increasing either blocked writes or feedback rounds. I rank changes by blocks avoided, then rounds avoided, then bytes saved. A change of security level requires a separate policy decision.

@@ -1,0 +1,4 @@
+\paragraph{Sensitivity to the chosen seeds.}
+A reduced reproduction using just the first eight seeds reversed the sign of $Q$ ($-13.27$\,ms, interval $-114.46$ to $79.36$). I retained that subset as a diagnostic. A container run with regenerated credentials on all 256 original seeds reproduced the estimate to two decimal places. Of 4,096 times, 17 differed by less than one microsecond each, all in rows where the TLS flight differed by a byte. The other times matched. The container used OpenSSL 3.5.10 in place of 3.5.7.
+
+I then checked the next 256 unused seeds under the same follow-up design. The mean interaction was 22.44\,ms (95\% interval 8.00 to 36.93). The longer warm opening lost 346 of 768 impaired pairs. I report this additional check separately because the decision to run it followed the first analysis. It tests sensitivity to path histories within the same emulator.

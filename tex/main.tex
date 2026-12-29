@@ -1,0 +1,30 @@
+\documentclass[preprints,article,submit,oneauthor]{Definitions/mdpi}
+\renewcommand{\sfdefault}{lmss}
+\linespread{1.10}
+\makeatletter
+% Floats use normal table positioning, so no negative space in the surrounding text.
+\renewcommand{\mdpi@table@afterskip}{}
+\makeatother
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{xurl}
+\setlength{\headheight}{18pt}
+\addtolength{\topmargin}{-6pt}
+\usepackage{placeins}
+\firstpage{1}
+\pubyear{2026}
+\copyrightyear{2026}
+\Title{Why Sending One Byte Less\texorpdfstring{\\}{ }Can Slow Down a Secure Connection\texorpdfstring{\\[3pt]{\large A Study of Post-Quantum QUIC}}{. A Study of Post-Quantum QUIC}}
+\newcommand{\orcidauthorA}{0000-0008-6011-9245}
+\Author{Vishnu Ajith\orcidA{}}
+\AuthorNames{Vishnu Ajith}
+\address{\affiliation{}{Quentangle, London, United Kingdom\quad \href{mailto:vishnu@quentangle.com}{vishnu@quentangle.com}}}
+\corres{Correspondence: vishnu@quentangle.com}
+\abstract{A website proves its identity to a browser by sending digital certificates. The move to post-quantum security can make these certificates larger. QUIC, the protocol behind HTTP/3, limits how much a server can send before it verifies the client's address. It can send at most three bytes for every byte it receives. In tests of twelve certificate profiles on two QUIC servers, I found that one byte could cost a round trip. A 1,405-byte opening message required two padded packets. At 1,404 bytes, it fit in one. That halved the server's allowance. When the client already held the intermediate certificate, the larger allowance covered the ML-DSA-44 response. With the smaller allowance, the server had to wait for the client to reply. On a simulated network without packet loss, shortening the message increased the mean time to a verified reply from 41.0 to 60.7~ms. When the server had to send the full certificate chain, it waited either way. Across three simulated networks with packet loss, shortening the message added 21.51~ms more on average with the certificate cached than with the full chain (95\% interval 8.76 to 34.42~ms). Testing only new installations can miss this delay.}
+\keyword{post-quantum cryptography; QUIC; ML-DSA; ML-KEM; certificate caching; anti-amplification; TLS 1.3}
+\newif\iflongform\longformtrue
+\input{common}
+\begin{document}
+\urlstyle{tt}
+\raggedbottom
+\input{body}
+\end{document}

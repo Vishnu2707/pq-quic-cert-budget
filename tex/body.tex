@@ -1,0 +1,114 @@
+\section{Introduction}
+Suppose a bank updates its mobile app to send a smaller message when it connects. The bank keeps the same server, certificate and security settings. Yet a returning user may now wait an extra round trip. What changed?
+
+The app starts the secure exchange, or handshake, with a message called the TLS ClientHello. QUIC carries that message in one or more UDP datagrams. Until the server verifies the client's address, QUIC limits its outgoing traffic to three times the number of bytes it has received \cite{quic}. This rule limits the traffic an attacker can direct at someone else by supplying a false source address. It also means that a smaller first message can leave the server with less room to send its certificates.
+
+Figure~\ref{fig:budget} shows the effect in a laboratory example using aioquic. In the bottom two rows, the client already holds the certificate of the issuing authority. The last byte of the longer ClientHello spills into a second datagram. The client pads both datagrams to the 1,452-byte ceiling. The server can then send its entire response with just 216 bytes to spare. Removing that one byte eliminates a whole datagram and cuts the server's allowance by 4,356 bytes. The shaded bar shows the allowance left after earlier sends. Hatching marks the shortfall.
+
+\twin{budget}{timeline}{How a second 1,452-byte datagram changes the server's wait.}
+
+Prior studies connect certificate size to QUIC performance \cite{quic,naw,rah,tol}. The deployment question is more specific. Will the server finish sending its certificates before it has to hear from the client again? The answer can change when an app update changes the number of datagrams, even if the certificates stay the same.
+
+I measure the bytes needed for the server's first set of handshake messages, known as its first flight. I then record how many bytes it actually sends before address validation and how often it hears back from the client before it finishes. The distinction matters. Two servers can send the same number of bytes and still disagree on whether they need another reply.
+
+I initially suspected that splitting the ClientHello triggered early retransmissions. A local test of seven client builds turned up a counterexample. One build triggered an early request even when its entire classical ClientHello arrived in a single datagram (Section~\ref{sec:loopback}). That observation led me to examine what the server could send with the bytes it had already received.
+
+
+
+\section{How post-quantum security changes the handshake}
+\subsection{Choosing how to exchange keys and sign certificates}
+The client and server must agree on a secret key, and the server must prove its identity. These tasks affect different parts of the exchange. For key establishment, X25519MLKEM768 combines a 32-byte X25519 public value with a 1,184-byte ML-KEM encapsulation key. The server's corresponding share carries a 1,088-byte ciphertext alongside its X25519 contribution \cite{kem,hybrid}. The choice of key exchange leaves the certificate algorithm up to the endpoints.
+
+For authentication, ML-DSA-44, -65 and -87 have raw public keys of 1,312, 1,952 and 2,592 bytes. Their signatures occupy 2,420, 3,309 and 4,627 bytes \cite{dsa}. The server's own certificate, called the leaf, carries its public key. The issuer signs that certificate, and the leaf signs the handshake transcript in CertificateVerify. If the server also sends the intermediate, it carries its own public key and a signature from its issuer. In a homogeneous two-certificate chain this means two public keys and three signatures, before names, extensions, message framing or encryption.
+
+\twin{parts}{margin}{What fills the first flight and how far it exceeds the allowance.}
+
+In Figure~\ref{fig:parts}, CV denotes the CertificateVerify signature. The remaining bytes include other TLS fields and packetization. The left panel uses 1,200-byte datagrams. Its dashed line marks credit for three full client datagrams. The right panel shows the median remaining credit minus flight demand for the same three full chains, across the three specimens for each ceiling. A negative value indicates a shortfall.
+
+For example, the three signatures in the ML-DSA-65 case occupy 9,927 bytes. The public keys add 3,904. The resulting 13,831 bytes exceed even the 13,068-byte allowance after three full 1,452-byte datagrams. No loss model is needed to explain this excess. At level 44 the corresponding sum is 9,884 bytes. Here the remaining fields can decide the outcome.
+
+\subsection{Standards and trust assumptions}
+The study uses the TLS 1.3 handshake in QUIC v1 \cite{tls,qtls}. RFCs 9881 and 9909 specify the X.509 identifiers for ML-DSA and SLH-DSA \cite{x509,slhx}. The TLS use of ML-DSA is a separate working-group draft \cite{sig}. The tests use its signature schemes in a private hierarchy. No claim about public root programs follows.
+
+RFC 8879 specifies how to compress the Certificate message \cite{comp}. It leaves the transcript signature outside the compressed body. A client that already holds a valid intermediate may instead reconstruct a path locally. In these tests the root stays fixed and path validation still runs. I supplied the intermediate to the client in advance. Throughout the paper, a warm cache means the client already has this certificate. In the full-chain case, the server sends it. The experiments assume the server knows which case applies.
+
+\iflongform
+A trust anchor identifier can help a server select a usable chain, but it does not establish possession of every intermediate on that path. The older Trust Expressions proposal and the abridged compression draft were expired in the checked records \cite{trust,abr}. Trust Anchor Identifiers and Merkle Tree Certificates (MTCs) were active drafts \cite{tai,mtc}. A provisioned issuer, a reference to a shared dictionary and proof of inclusion in an authenticated tree all impose different distribution requirements. I keep them separate.
+\else
+Trust Anchor Identifiers and Merkle Tree Certificates remain drafts \cite{tai,mtc}. The earlier Trust Expressions and abridged compression drafts had expired \cite{trust,abr}. Selecting a trusted root does not guarantee that the client holds a particular intermediate.
+\fi
+
+\section{Can the server send the whole chain at once?}
+\subsection{Calculating the remaining allowance}
+I take a snapshot when the server has assembled the ClientHello. Let $D$ be the maximum UDP payload, $R$ the client payload bytes credited to this connection and $A$ the bytes the server has already sent. With $W$ denoting the bytes still needed for the first flight, the remaining allowance $B$, spare capacity $M$ and ratio $\rho$ are
+\begin{equation}
+ B=3R-A,\qquad M=B-W,\qquad \rho=W/(3R).
+\end{equation}
+The estimate of $W$ includes packet headers, authentication tags, padding and any frames sent together. An acknowledgment already sent counts toward $A$. The ratio $\rho$ compares the flight with the original allowance and can therefore miss a shortfall that $M$ reveals. For comparisons across client configurations, I also use $9D$, the allowance after three full datagrams.
+
+If $M$ is negative, the server cannot send that flight immediately in its measured form. A further client datagram may already be on its way and cover the shortfall without a full round trip. Even when $M$ is positive, congestion control, pacing or the protocol state can still delay a send.
+
+Let $s$ and $l$ denote short and long openings on a fixed path. Suppose the response has the same length, the client sends one or two full datagrams respectively, and no later client packet is in transit. The server can finish with the longer opening but must wait with the shorter one precisely when
+\begin{equation}
+ 3D-A_s < W \le 6D-A_l . \label{band}
+\end{equation}
+For unequal responses compare the two margins directly. The gain from the larger opening is
+\begin{equation}
+ M_l-M_s=3(R_l-R_s)-(A_l-A_s)-(W_l-W_s).
+\end{equation}
+This identity separates the cost of the server's hybrid reply from the extra credit the hybrid offer might create. It also explains why reducing a certificate by several kilobytes can have no effect until it enters the interval in (\ref{band}).
+
+\subsection{How I measured demand and waiting time}
+I run each aioquic configuration twice. In the first run, the packet builder has enough credit and congestion space to finish the response in memory. I count the UDP payload bytes it generates and verify that it reaches the end of the Handshake stream. In the second run, the usual limits apply. Both runs use the same certificates. Fresh ECDSA signatures can differ slightly in length between runs.
+
+I count a blocked send when the server has new Handshake data queued, has used all its credit, has at least $D$ bytes of congestion space free and sends nothing when it tries. I count this once per credit level before validation. A small balance that cannot accommodate a packet escapes this test. Conversely, a server that spends its last byte while finishing the flight has nothing left to send and incurs no block.
+
+To count exchanges, I assign each message a generation number. The client's opening is generation zero. A server response inherits the largest generation received. A client transmission after receipt of a server packet carries at least that packet's generation plus one. Timer sends retain the local generation. The reported depth is the server generation when it finishes first transmission of the Handshake stream. It counts feedback available to the sender. Under loss or reordering, a response may be incidental to progress. I interpret a change as an extra required round only on clean paths where the send queue and the credit gate support that reading.
+
+\section{Materials and Methods}
+\input{hypotheses}
+
+\subsection{Credentials and endpoints}
+For each of twelve profiles I generated three independent root, intermediate and leaf sets. The notation $L$-$I$ gives the leaf and issuer key types. The root uses the issuer algorithm with a separate key. EC denotes P-256 and RSA denotes RSA-2048. The leaf contains two DNS names, key usages, authority and subject identifiers, authority information access and a revocation distribution point. The root stays off the wire. No public credentials or traffic were used.
+
+The driver uses aioquic 1.10.0 with the normal transport packetizer. Local TLS extensions enable the signature schemes, explicit group offers, certificate compression and the issuer cache. The second server runs ngtcp2 1.27.0 with OpenSSL 3.5.7 through a local adapter. Its transport source is unmodified. Both use eight-byte connection identifiers and fresh sessions. The client verifies the server name and path, sends a 32-byte value on stream zero and compares the echoed value byte for byte. All timing is virtual and excludes CPU time.
+
+\iflongform
+The TLS additions are experimental. The client offers the three compression algorithms even in the uncompressed control. The local server selects one according to the run configuration. It serializes the TLS Certificate body and sends either the ordinary message or a CompressedCertificate, including the algorithm, original length and compressed vector. The client unpacks the data for verification. The comparison with the native OpenSSL server is confined to plain certificates. These changes do not implement general certificate discovery or a production decompression policy.
+\fi
+
+K0 offers only X25519, K1 only X25519MLKEM768 and K2 both, hybrid first. The ordinary ClientHellos measure 254, 1,438 and 1,476 bytes. K4 extends the application protocol list of K0 to match K1 in length. This laboratory control leaves the negotiated application protocol unchanged. I did not substitute a different KEM for an unavailable ML-KEM-1024 hybrid.
+
+For in-order delivery I tested $D=1{,}200$ and $1{,}452$ with both issuer states, three specimens and K0 through K2. The aioquic tests use uncompressed certificates, zlib level 6, Brotli quality 5 and Zstandard level 3. This gives 1,728 combinations plus 144 uncompressed K4 controls. The native server contributes 576 plain connections including K4. I compare matched profiles, not identical keys across implementations.
+
+\subsection{Simulating delay, packet loss and repeatable comparisons}
+The loss-free path (Clean) has a 10\,ms one-way delay and 100\,Mbit/s in each direction. The impaired paths use 35\,ms one way with uniform jitter of $\pm3$\,ms, 5\,Mbit/s upstream and 20\,Mbit/s downstream. Each direction serializes UDP payloads separately. Radio draws losses in one-millisecond time bins with probabilities 5\% upstream and 3\% downstream. Timed1 and Timed8 alternate exponentially distributed good and bad periods. For mean bad duration $b$ of 1 or 8\,ms and loss fraction $p$, mean good duration is $b(1-p)/p$. The state at serialization end decides loss.
+
+Each random seed defines a sequence of losses and changes in delay for each direction. I replay the same sequences for every configuration. A small timing change can put a packet into a different loss period. I therefore resample whole seeds for inference. The clock starts when the client initiates the connection and stops when it verifies the echo, with a five-second cap. Every connection in the constrained grid, policy comparison and paired follow-up returned the expected echo.
+
+\input{preparation}
+\section{Which chains exceed the allowance?}
+\input{chaintable}
+Table~\ref{tab:chain} shows the cost of changing one end of the certification path. EC-44 requires 9,052 bytes while 44-EC requires 6,600. Only the latter fits the 7,151 bytes remaining after the initial acknowledgment. The issuer's algorithm determines both certificate signatures. A mixed path still has a classical dependency. It is a migration comparison and cannot establish an entirely post-quantum authentication path.
+
+\subsection{How much of the extra allowance does the server use?}
+For a full ML-DSA-65 chain at a 1,200-byte ceiling, switching from K0 to K1 increases median demand from 15,790 to 16,927 bytes. The second padded datagram increases nominal credit by 3,600 bytes. An earlier 49-byte acknowledgment and 1,137 bytes of extra demand leave a net margin gain of 2,414 bytes. The residual deficit is still 9,776 bytes. K2 uses the same two datagrams, so the added classical offer buys no further allowance.
+
+At the three-datagram landmark, 15 of 18 homogeneous ML-DSA observations exceed $9D$ for each of K0, K1 and K2. The exceptions are the three ML-DSA-44 specimens at $D=1{,}452$. Neither classical profile exceeds this landmark in any of its 12 observations per offer. This supports the directional chain hypothesis H2 within the balanced grid. These fractions do not estimate Internet prevalence.
+
+\subsection{Compression and path construction}
+For full chains using the same ML-DSA level throughout, each compression method saves less than 3\% of the first flight at the median. The reductions in $W$ are 2.45\% with zlib, 2.46\% with Brotli and 2.47\% with Zstandard. I compared each compressed flight with the uncompressed flight for the same certificates and client offer. All three results fall below the 10\% threshold in H2.
+
+All 1,086 of the 1,728 ordinary aioquic configurations with a predicted shortfall recorded at least one blocked send. The remaining 642 recorded none. Would the same prediction hold on a second server? The two servers agree on block count and depth in 573 of 576 matched plain cells. In the three exceptions, K0 carries an EC leaf under a cached ML-DSA-44 issuer at $D=1{,}200$. The aioquic calibration requires 3,671 or 3,672 bytes. Both servers spend 3,600 bytes before validation, but only ngtcp2 finishes without feedback. A prevalidation byte counter alone would hide the difference.
+
+\subsection{Certificate status messages and larger signatures}
+I generated signed OCSP responses separately from the timed exchanges. With TLS status framing, one response adds 2,675, 3,564 or 4,882 bytes for the three ML-DSA issuers. A separate illustrative list of two signed certificate timestamps adds 246 bytes given 47 fixed bytes and a 71-byte signature per entry, two length bytes each, two for the list and four for the extension. This is a size assumption. No public log was contacted.
+
+As a hash-based reference I generated and verified two SHA2 SLH-DSA chains using OpenSSL \cite{slh,slhx}. Leaf plus issuer DER occupies 16,535 bytes for 128s and 34,999 for 128f. These credentials use simpler extensions. Their sizes exclude CertificateVerify and transport overhead. I did not run SLH-DSA handshakes.
+
+\input{results}
+\input{availability}
+\FloatBarrier
+\clearpage
+\reftitle{References}
+\input{references}
