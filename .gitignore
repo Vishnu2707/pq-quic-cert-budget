@@ -1,0 +1,14 @@
+work/
+deps/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+__pycache__/
+*.so
+tex/*.pdf
+tex/localmaps.tex
+tex/*.cut
+tex/*.xmpdata
+tex/*.xmpi

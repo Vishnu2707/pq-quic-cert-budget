@@ -1,0 +1,7 @@
+aioquic==1.10.0
+cryptography==51.0.1
+brotli==1.2.1
+zstandard==0.25.0
+pandas==2.2.3
+numpy==2.3.5
+matplotlib==3.10.8

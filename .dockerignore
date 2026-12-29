@@ -1,0 +1,5 @@
+work
+deps
+.git
+__pycache__
+tex/*.pdf

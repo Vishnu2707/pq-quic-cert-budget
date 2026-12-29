@@ -1,0 +1,5 @@
+two_reads novel=pending=0; -> pending=0; : detected by per read reset
+step novel|= -> novel= : detected by exact novelty
+step seen[a/8]|=m -> seen[a/8]=m : detected by pointwise set union
+boundary b>8192 -> b>=8192 : detected by sticky fallback
+guard novel&&!overflow -> novel : detected by eligible fallback or duplicate invokes probe
