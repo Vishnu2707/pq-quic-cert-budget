@@ -1,0 +1,9 @@
+sh scripts/replay.sh
+35 unchanged CSV files. All original body, result and abstract numeric values retained. Table numbers and sensitivity paragraph match in order.
+Paired mean, CI, median, warm mean and median, leave-one-out range: [np.float64(21.5123934375), np.float64(8.761021472330729), np.float64(34.41628700553386), np.float64(5.323220000000001), np.float64(23.931435703125), np.float64(2.8460699999999974), np.float64(20.240815869281043), np.float64(22.789687294117645)]
+All sample, budget, timing, proof-log and source checks passed.
+35 unchanged CSV files. All original body, result and abstract numeric values retained. Table numbers and sensitivity paragraph match in order.
+Paired mean, CI, median, warm mean and median, leave-one-out range: [np.float64(21.5123934375), np.float64(8.761021472330729), np.float64(34.41628700553386), np.float64(5.323220000000001), np.float64(23.931435703125), np.float64(2.8460699999999974), np.float64(20.240815869281043), np.float64(22.789687294117645)]
+All sample, budget, timing, proof-log and source checks passed.
+sh scripts/build.sh
+Output written on main.pdf (12 pages, 293431 bytes).

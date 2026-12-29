@@ -12,3 +12,6 @@ tex/localmaps.tex
 tex/*.cut
 tex/*.xmpdata
 tex/*.xmpi
+
+.venv/
+.DS_Store
